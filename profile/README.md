@@ -60,8 +60,9 @@ on cement chemistry but applicable more broadly.
 Structured tensor types (`TensISO`, `TensWalpole`, `TensOrtho`, `TensTI`,
 …) with base-1 indexing and symmetry-aware storage. Tensor calculations
 of any order and dimension in arbitrary coordinate systems, symbolic
-(`SymPy`, `Symbolics`) and numerical. Shared tensor-algebra backbone
-across the MicroPoroChemoMechanics stack.
+(`SymPy`, `Symbolics`) and numerical, and the elastic waves of an
+anisotropic solid. Shared tensor-algebra backbone across the
+MicroPoroChemoMechanics stack.
 
 | Feature | Details |
 |---|---|
@@ -70,7 +71,8 @@ across the MicroPoroChemoMechanics stack.
 | **Coord. systems** | Cartesian, polar, cylindrical, spherical, spheroidal, ellipsoidal, toroidal, user-defined |
 | **Differential ops** | `GRAD`, `SYMGRAD`, `DIV`, `LAPLACE`, `HESS` via Christoffel symbols, symbolic or by AD |
 | **Symmetry projection** | Closest ISO / TI / CUBIC / ORTHO tensor, orientation given or optimized, in the Euclidean, log-Euclidean or Riemannian distance (`tensor_distance`, `closest_tensor`) |
-| **Plane states** | Plane-strain and plane-stress stiffness of isotropic and transversely isotropic materials, and the return to 3-D |
+| **Plane states and any dimension** | Tensors of the plane and of any dimension `N`, with their own symmetry classes (isotropic, square, orthotropic); plane-strain and plane-stress stiffness, and the return to 3-D |
+| **Elastic waves** | Phase and group velocities and polarizations from the Christoffel tensor, slowness and wave surfaces, Thomsen's parameters and weak anisotropy, shear-wave splitting, reflection and transmission at an interface, third-order elasticity and stress-induced anisotropy |
 | **Submanifolds** | Embedded hypersurfaces with fundamental forms, connection and curvatures |
 | **AD** | ForwardDiff-compatible end-to-end |
 
@@ -87,9 +89,11 @@ Hill polarization tensors for ellipsoidal inclusions and infinite cylinders
 (2-D and 3-D, isotropic to fully anisotropic matrices), crack-opening
 displacement and compliance tensors with stress/displacement intensity factors
 for flat cracks, second-order Hill tensors for transport, composite `n`-layer
-spheres and confocal spheroids with imperfect interfaces, periodic laminates,
-and ageing linear viscoelasticity — all behind a common abstraction hierarchy
-and a single dispatch mechanism. Beyond the one-site picture: **N-body schemes**
+spheres, cylinders, spheroids and ellipsoids with imperfect interfaces,
+periodic laminates, holes given by a conformal map and the elliptic hole in an
+anisotropic plane, cracks of any contour, and aging and non-aging linear
+viscoelasticity — all behind a common abstraction hierarchy and a single
+dispatch mechanism. Beyond the one-site picture: **N-body schemes**
 on assemblies that carry positions, inclusions solved by **finite elements** or
 by a trained **neural surrogate**, and homogenization exposed as a
 **constitutive law** to a structural FE code. Generic over the scalar type:
@@ -100,13 +104,17 @@ throughout.
 |---|---|
 | **Hill / Eshelby** | Ellipsoids, spheroids, spheres, infinite cylinders, 2-D plane strain; closed forms for isotropic and coaxial transversely isotropic matrices |
 | **Anisotropy** | Masson residue reduction, nested adaptive quadrature (default) and DECUHR cubature (extension) for arbitrary anisotropy; **closed form for any anisotropy** in transport (order-2) |
-| **Cracks** | COD tensor, compliance contribution, dilute correction via Budiansky density, SIF/DIF and mode decomposition; spring-like interfaces |
+| **Cracks** | COD tensor, compliance contribution, dilute correction via Budiansky density, SIF/DIF and mode decomposition; cracks of any contour by Gaussian approximation, with contacts between their faces; crack density tensors; interacting cracks of a plane and of a solid; spring-like interfaces |
+| **Plane problems** | Cells of the plane in plane strain and plane stress, isotropic to fully anisotropic matrices; holes given by a conformal map, the elliptic hole in an anisotropic plate, the stress along the contour and in the matrix |
 | **Composite inclusions** | `n`-layer spheres (Hervé–Zaoui) and confocal spheroids; Kapitza and surface-conductive imperfect interfaces; equivalent-particle conductivity |
 | **Schemes** | Voigt/Reuss bounds, dilute, Mori–Tanaka (the Hashin–Shtrikman bounds for spheres), self-consistent, Ponte Castañeda–Willis, Maxwell, differential with loading paths; exact laminates |
-| **N-body** | Two-inclusion interaction tensor; cluster model (Molinari & El Mouden) and equivalent inclusion method (Brisard, Dormieux & Sab) on particle assemblies, with rigorous bounds |
+| **N-body** | Two-inclusion interaction tensor; cluster model (Molinari & El Mouden), equivalent inclusion method (Brisard, Dormieux & Sab) with rigorous bounds, and multipole expansion (Kushch) for spheres, spheroids, ellipsoids and penny cracks on particle assemblies |
+| **Seismic signatures and fluids** | Fracture compliances read scheme by scheme, velocities and attenuation of a cracked rock, Gassmann and Brown–Korringa relations, pressure in sealed pores, squirt flow with complex moduli, stress-induced anisotropy by the closure of cracks |
+| **Cross-property connections** | Elastic and conductive contributions of the same pores and cracks, exact and approximate connections between them |
 | **Open morphologies** | User-defined inclusion contract; Eshelby problem solved by Ferrite / Gridap finite elements, or by a differentiable trained surrogate |
 | **Poromechanics & FE coupling** | Biot tensor and skeleton modulus; a microstructure as a Gauss-point material law returning stress, consistent tangent and an aperture-driven permeability |
-| **Viscoelasticity** | Ageing linear viscoelasticity via Volterra operators, with structured iso/TI/ortho kernel storage |
+| **Viscoelasticity** | Non-aging, by the Laplace–Carson transform, complex moduli and numerical inversion; aging, via Volterra operators with structured iso/TI/ortho kernel storage, layered spheres and spheroids included |
+| **Material laws** | Plasticity, damage, crystal plasticity and closing cracks as Gauss-point laws, and nonlinear homogenization (secant, incremental, affine) of composites of such phases |
 | **AD & symbolics** | ForwardDiff-compatible end-to-end; sensitivities through self-consistent fixed points by implicit differentiation |
 | **Tooling** | MFH Studio, a local browser interface that writes and runs the model script for you |
 
