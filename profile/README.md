@@ -69,7 +69,7 @@ MicroPoroChemoMechanics stack.
 | **Tensors** | `TensISO`, `TensWalpole`, `TensTI`, `TensOrtho`, generic `Tens` — symmetry-aware storage with closed-form products and inverses |
 | **Bases** | Canonical, rotated, orthogonal, general (non-orthogonal, symbolic) |
 | **Coord. systems** | Cartesian, polar, cylindrical, spherical, spheroidal, ellipsoidal, toroidal, user-defined |
-| **Differential ops** | `GRAD`, `SYMGRAD`, `DIV`, `LAPLACE`, `HESS` via Christoffel symbols, symbolic or by AD |
+| **Differential ops** | `grad`, `symgrad`, `skewgrad`, `divergence`, `curl`, `laplacian`, `hess` on any chart, orthogonal or not, symbolic or by AD; cross product and Gram determinants in any dimension |
 | **Symmetry projection** | Closest ISO / TI / CUBIC / ORTHO tensor, orientation given or optimized, in the Euclidean, log-Euclidean or Riemannian distance (`tensor_distance`, `closest_tensor`) |
 | **Plane states and any dimension** | Tensors of the plane and of any dimension `N`, with their own symmetry classes (isotropic, square, orthotropic); plane-strain and plane-stress stiffness, and the return to 3-D |
 | **Elastic waves** | Phase and group velocities and polarizations from the Christoffel tensor, slowness and wave surfaces, Thomsen's parameters and weak anisotropy, shear-wave splitting, reflection and transmission at an interface, third-order elasticity and stress-induced anisotropy |
