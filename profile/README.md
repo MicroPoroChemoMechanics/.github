@@ -263,7 +263,7 @@ using ChemistryLab, OptimaSolver
 # Compute a Hill polarization tensor for a sphere in an isotropic matrix
 using MeanFieldHomogenization, TensND
 C₀ = iso_stiffness_E_nu(210e3, 0.3)
-P  = hill_tensor(Ellipsoid(1.0), C₀)
+P  = hill_tensor(Sphere(), C₀)
 
 # Solve a transport or poromechanics problem on a mesh
 using PoroMechanics
